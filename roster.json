@@ -24,6 +24,11 @@
    "id": "p_estelle",
    "name": "Estelle",
    "backup": true
+  },
+  {
+   "id": "p_max",
+   "name": "Max",
+   "backup": true
   }
  ]
 }

@@ -1,0 +1,20 @@
+{
+  "_players": "Lihan / Dean / Snowhite / Lanslie",
+  "no": 15,
+  "season": 2,
+  "table": "",
+  "seats": ["p_lihan","p_dean","p_snowhite","p_lanslie"],
+  "final": null,
+  "createdAt": 1796406805426,
+  "scorer": "",
+  "hands": [
+    {"kind":"ron","winner":2,"loser":0,"han":4,"fu":30,"riichi":[2]},
+    {"kind":"tsumo","winner":2,"han":3,"fu":60,"riichi":[]},
+    {"kind":"ron","winner":3,"loser":2,"han":4,"fu":30,"riichi":[2,3]},
+    {"kind":"ron","winner":2,"loser":3,"han":1,"fu":30,"riichi":[]},
+    {"kind":"ron","winner":2,"loser":0,"han":2,"fu":30,"riichi":[0]},
+    {"kind":"ron","winner":3,"loser":1,"han":1,"fu":40,"riichi":[1,3]},
+    {"kind":"tsumo","winner":0,"han":5,"fu":30,"riichi":[0]},
+    {"kind":"ron","winner":2,"loser":0,"han":2,"fu":30,"riichi":[]}
+  ]
+}

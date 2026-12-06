@@ -1,0 +1,24 @@
+{
+  "_players": "Snowhite / CJ / Lihan / Max",
+  "no": 20,
+  "season": 2,
+  "table": "",
+  "seats": ["p_snowhite","p_cj","p_lihan","p_max"],
+  "final": null,
+  "createdAt": 1796577717464,
+  "scorer": "",
+  "hands": [
+    {"kind":"ron","winner":1,"loser":0,"han":5,"fu":30,"riichi":[1]},
+    {"kind":"draw","tenpai":[0,1],"riichi":[0]},
+    {"kind":"tsumo","winner":0,"han":3,"fu":30,"riichi":[0]},
+    {"kind":"tsumo","winner":0,"han":4,"fu":30,"riichi":[]},
+    {"kind":"ron","winner":0,"loser":1,"han":1,"fu":30,"riichi":[1]},
+    {"kind":"ron","winner":0,"loser":2,"han":2,"fu":30,"riichi":[2]},
+    {"kind":"tsumo","winner":0,"han":5,"fu":30,"riichi":[0,1]},
+    {"kind":"tsumo","winner":3,"han":6,"fu":30,"riichi":[3]},
+    {"kind":"tsumo","winner":2,"han":5,"fu":30,"riichi":[2]},
+    {"kind":"tsumo","winner":2,"han":3,"fu":30,"riichi":[]},
+    {"kind":"tsumo","winner":3,"han":5,"fu":30,"riichi":[3]},
+    {"kind":"ron","winner":0,"loser":3,"han":2,"fu":40,"riichi":[3]}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "_players": "Lanslie / Snowhite / CJ / Lihan",
+  "no": 18,
+  "season": 2,
+  "table": "",
+  "seats": [
+    "p_lanslie",
+    "p_snowhite",
+    "p_cj",
+    "p_lihan"
+  ],
+  "final": [
+    45000,
+    16600,
+    15500,
+    22900
+  ],
+  "createdAt": 1796583545793,
+  "scorer": "计分器终局点数（各减 5000）",
+  "hands": []
+}

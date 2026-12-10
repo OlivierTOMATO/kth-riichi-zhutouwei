@@ -218,7 +218,7 @@ function render() {
 function viewSetup() {
   const key = g => (isPO(g) ? 'p' : isCasual(g) ? 'c' : '') + g.no;
   const done = new Set(S.published.map(key));
-  const slots = [...Array.from({ length: TOTAL }, (_, i) => ({ no: i + 1 })), ...Array.from({ length: PLAYOFF }, (_, i) => ({ no: i + 1, stage: 'playoff' }))];
+  const slots = [...Array.from({ length: Math.min(TOTAL, Math.max(0, ...S.published.filter(g => !isPO(g) && !isCasual(g)).map(g => g.no)) + 1) }, (_, i) => ({ no: i + 1 })), ...Array.from({ length: PLAYOFF }, (_, i) => ({ no: i + 1, stage: 'playoff' }))];
   const next = key(slots.find(g => !done.has(key(g))) || slots[0]);
   const casual = { no: Math.max(0, ...S.published.filter(isCasual).map(g => g.no)) + 1, stage: 'casual' };
   const opt = g => `<option value="${key(g)}" ${key(g) === next ? 'selected' : ''}>${gameName(g)}${done.has(key(g)) ? '（已公布）' : ''}</option>`;

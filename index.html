@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>水牛位 · KTH Open 第二届</title>
-<meta name="description" content="KTH Open（KTH 立直麻将公开赛）第二届，冠军头衔「水牛位」：M.LEAGUE 规则，常规赛 30 个半庄、每人至少 12 局，前 4 名进决赛桌打 8 个半庄，排行榜、个人数据、赛程与牌谱。">
+<meta name="description" content="KTH Open（KTH 立直麻将公开赛）第二届，冠军头衔「水牛位」：M.LEAGUE 规则，常规赛不限局数、每人至少 12 局，前 4 名进决赛桌打 8 个半庄，排行榜、个人数据、赛程与牌谱。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
@@ -234,8 +234,8 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;op
     <div>
       <div class="eyebrow">KTH RIICHI OPEN · 第二届</div>
       <h1>水牛<span class="r">位</span></h1>
-      <p class="lead">第二届开打：常规赛一共 30 个半庄，选手和替补轮流上桌。排行榜实时显示总积分，常规赛结束时打满 12 局的前 4 名进决赛桌争夺「水牛位」；第一届猪头位 CJ 保底。</p>
-      <div class="facts"><span>M.LEAGUE 规则</span><span>有切上满贯</span><span>常规赛 30 个半庄</span><span>每人至少 12 局</span><span>决赛桌 8 个半庄</span><span>第一届猪头位：CJ</span></div>
+      <p class="lead">第二届开打：常规赛不限局数，选手和替补轮流上桌，决赛桌开打时常规赛结束。排行榜实时显示总积分，常规赛结束时打满 12 局的前 4 名进决赛桌争夺「水牛位」；第一届猪头位 CJ 保底。</p>
+      <div class="facts"><span>M.LEAGUE 规则</span><span>有切上满贯</span><span>常规赛不限局数</span><span>每人至少 12 局</span><span>决赛桌 8 个半庄</span><span>第一届猪头位：CJ</span></div>
     </div>
     <div class="match" id="match"><div class="head"><b>读取中…</b></div></div>
   </div></section>
@@ -245,7 +245,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;op
       <div class="eyebrow">ABOUT</div>
       <h2>什么是水牛位</h2>
       <p class="big">牌桌上没有永远的赢家，<br>但总有一头水牛。</p>
-      <p>KTH Open（KTH 立直麻将公开赛）每一届冠军的头衔都不一样：第一届叫「猪头位」，第二届叫「水牛位」。第二届常规赛一共 30 个半庄，选手和替补轮流上桌，排行榜实时显示每个人的常规赛总积分。</p>
+      <p>KTH Open（KTH 立直麻将公开赛）每一届冠军的头衔都不一样：第一届叫「猪头位」，第二届叫「水牛位」。第二届常规赛不限局数，选手和替补轮流上桌，决赛桌开打时结束，排行榜实时显示每个人的常规赛总积分。</p>
       <p>常规赛结束时，打满 12 局的选手里总积分前 4 名进决赛桌。第一届猪头位 CJ 只要打满 12 局就保底进决赛桌：排不进前 4 时顶替第 4 名，负分也照带。替补不进决赛桌。</p>
       <p>每个人打的局数不一样，所以进决赛桌时才按局数加权：<b>带入分 = 常规赛积分 × 12 ÷ 本人局数 × ½</b>。打满 12 局的人，带入的正好是常规赛积分的一半；打得更多的人按比例折算。决赛桌打 8 个半庄，<b>总积分 = 带入分 + 决赛积分</b>，决定最后的名次。<a href="s1/">第一届的成绩和颁奖合影</a>在存档里。</p>
       <p class="muted">每个半庄由选手在「记录成绩」页面逐局记录，终局后提交，主办方审核通过后公布在这里。</p>
@@ -280,7 +280,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;op
   <section class="band alt" id="schedule"><div class="in">
     <div class="eyebrow">SCHEDULE</div>
     <h2>赛程</h2>
-    <h3>常规赛 · 30 个半庄</h3>
+    <h3>常规赛 · 不限局数</h3>
     <div class="sched" id="schedReg"></div>
     <h3 style="margin-top:28px">决赛桌 · 8 个半庄</h3>
     <div class="sched" id="sched"></div>
@@ -571,7 +571,7 @@ document.addEventListener('click', e => {
     renderRegRank(reg, regOver); renderFull('full', reg, true);
   }
   renderStats(all, worst);
-  renderSched('schedReg', regGames, TOTAL); renderSched('sched', po, PLAYOFF); renderCasual(S.games.filter(isCasual));
+  renderSched('schedReg', regGames, Math.max(0, ...regGames.map(g => g.no)) + (po.length ? 0 : 1)); renderSched('sched', po, PLAYOFF); renderCasual(S.games.filter(isCasual));
   if (S.syncedAt) document.getElementById('synced').textContent = `成绩更新于 ${new Date(S.syncedAt).toLocaleString('zh-CN', { hour12: false })}`;
 })();
 </script>

@@ -146,6 +146,30 @@ def load_games(roster_ids, files=None):
     return games, errors
 
 
+def fix_numbers(games):
+    """Two games recorded under the same number (e.g. the recorder page was opened before the previous
+    game went live, so it offered the same number again). Going through the games in the order they
+    were started, the first one keeps its number and a later one gets the number after the highest used
+    so far. A new game therefore never changes the number of an earlier one. Only data.json changes;
+    the game files keep what was submitted."""
+    caps = {"playoff": PLAYOFF, "casual": CASUAL}
+    groups = {}
+    for g in games:
+        groups.setdefault((g.get("season", 1), g.get("stage") or "regular"), []).append(g)
+    for (season, stage), gs in groups.items():
+        cap, used = caps.get(stage, TOTAL), set()
+        for g in sorted(gs, key=lambda g: (g.get("createdAt") or 0, g["no"])):
+            n = g["no"]
+            if n in used:
+                n = max(used) + 1
+            if n > cap:
+                print(f"WARNING season {season} {stage} #{g['no']}: duplicate number and no free number up to {cap}", file=sys.stderr)
+            elif n != g["no"]:
+                print(f"note: season {season} {stage} #{g['no']} recorded twice; the later one is shown as #{n}")
+                g["no"] = n
+            used.add(n)
+
+
 def import_export():
     """Copy a Claude-recorder export (.export/roster, .export/games) into the repo's source files."""
     exp = ROOT / ".export"
@@ -188,6 +212,7 @@ def main():
             copy_static(ROOT / d, out / d, ["index.html", "scoring.js"])
         if (ROOT / "img").is_dir():
             shutil.copytree(ROOT / "img", out / "img", dirs_exist_ok=True)
+    fix_numbers(games)
     now = int(time.time() * 1000)
     seasons = [(SEASON, out, roster)] + [(n, out / d, old[n][0]) for n, d in ARCHIVE.items()]
     for n, where, r in seasons:
